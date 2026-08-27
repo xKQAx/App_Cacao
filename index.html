@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación educativa para aprender los procesos del cacao mediante gamificación.">
+  <title>El Viaje del Cacao</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra-app" id="barra-app" hidden>
+    <div class="barra-app__fila">
+      <button type="button" class="btn-icon" id="btn-inicio" aria-label="Ver mapa del viaje">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+      </button>
+      <div class="barra-app__progreso">
+        <p class="barra-app__etiqueta" id="etiqueta-progreso">Nivel 1 · Aprendiz</p>
+        <div class="barra-progreso" role="progressbar" aria-labelledby="etiqueta-progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progreso">
+          <span class="barra-progreso__lleno" id="barra-progreso-lleno"></span>
+        </div>
+      </div>
+      <p class="puntos" aria-live="polite">
+        <span class="puntos__valor" id="puntos-valor">0</span>
+        <span class="puntos__etiqueta">pts</span>
+      </p>
+      <button type="button" class="btn-icon btn-icon--texto" id="btn-abrir-glosario" aria-label="Abrir glosario">
+        Glosario
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="pantalla-inicio" class="pantalla" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <img class="hero__logo" src="img/logo.svg" alt="" width="88" height="88">
+        <p class="hero__marca">Aplicación educativa</p>
+        <h1 id="titulo-inicio" tabindex="-1">El Viaje del Cacao</h1>
+        <p class="hero__intro">
+          Seis estaciones, del árbol a la tableta. Primero estudias con fichas y la hoja de proceso;
+          después pones a prueba lo que aprendiste.
+        </p>
+        <button type="button" class="btn btn--principal" id="btn-comenzar">Comenzar</button>
+        <button type="button" class="btn btn--texto" id="btn-como-funciona">Cómo funciona</button>
+        <p class="hero__nota" id="nota-progreso" hidden></p>
+      </div>
+    </section>
+
+    <section id="pantalla-modulos" class="pantalla" hidden aria-labelledby="titulo-modulos">
+      <div class="envoltorio envoltorio--mapa">
+        <header class="seccion-cabecera">
+          <h2 id="titulo-modulos" tabindex="-1">Mapa del viaje</h2>
+          <p>Sigue la ruta. En cada estación estudias y luego respondes. Completar una desbloquea la siguiente.</p>
+        </header>
+        <ol class="mapa-viaje" id="mapa-viaje"></ol>
+        <div class="acciones-secundarias">
+          <button type="button" class="btn btn--texto" id="btn-como-funciona-modulos">Cómo funciona</button>
+          <button type="button" class="btn btn--texto" id="btn-abrir-reinicio">Reiniciar progreso</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pantalla-contenido" class="pantalla" hidden aria-labelledby="titulo-contenido">
+      <div class="envoltorio envoltorio--estrecho">
+        <button type="button" class="btn btn--texto" id="btn-volver-modulos">← Mapa</button>
+        <article class="tarjeta-contenido">
+          <img id="img-modulo" src="img/modulo1.svg" alt="" width="88" height="88">
+          <p class="chip" id="chip-modulo">Estación 1</p>
+          <h2 id="titulo-contenido" tabindex="-1"></h2>
+          <p class="estudio-intro" id="intro-modulo"></p>
+
+          <aside class="dato-clave" id="caja-dato-clave">
+            <p class="dato-clave__etiqueta">Dato clave</p>
+            <p id="dato-clave"></p>
+          </aside>
+
+          <h3 class="subtitulo-estudio">Hoja de proceso</h3>
+          <ol class="hoja-proceso" id="hoja-proceso"></ol>
+
+          <h3 class="subtitulo-estudio">Fichas de estudio</h3>
+          <p class="ayuda-fichas">Toca una ficha para voltearla. Es práctica: no puntúa el quiz. Si las das todas, ganas XP de estudio.</p>
+          <p class="progreso-fichas" id="progreso-fichas"></p>
+          <div class="fichas" id="fichas-estudio"></div>
+
+          <div class="acciones-contenido">
+            <button type="button" class="btn btn--principal" id="btn-iniciar-preguntas">Ya estudié, ir a las preguntas</button>
+            <button type="button" class="btn btn--texto" id="btn-glosario-contenido">Consultar glosario</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantalla-pregunta" class="pantalla" hidden aria-labelledby="texto-pregunta">
+      <div class="envoltorio envoltorio--estrecho">
+        <button type="button" class="btn btn--texto" id="btn-volver-contenido">← Estudiar</button>
+        <div class="meta-pregunta">
+          <p class="contador-pregunta" id="contador-pregunta">Pregunta 1 de 5</p>
+          <p class="combo" id="marcador-combo" hidden>
+            Racha <strong id="combo-valor">0</strong>
+          </p>
+        </div>
+        <article class="tarjeta-pregunta">
+          <h2 id="texto-pregunta" tabindex="-1"></h2>
+          <div class="opciones" id="opciones"></div>
+          <div class="retroalimentacion" id="retroalimentacion" hidden aria-live="polite"></div>
+          <div class="acciones-pregunta">
+            <button type="button" class="btn btn--principal" id="btn-comprobar" disabled>Comprobar</button>
+            <button type="button" class="btn btn--secundario" id="btn-reintentar" hidden>Intentar de nuevo</button>
+            <button type="button" class="btn btn--principal" id="btn-siguiente" hidden>Siguiente</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantalla-modulo-completo" class="pantalla" hidden aria-labelledby="titulo-modulo-completo">
+      <div class="envoltorio envoltorio--estrecho">
+        <article class="tarjeta-logro">
+          <p class="chip chip--exito">Estación completada</p>
+          <div class="sello-premio" id="sello-modulo" hidden></div>
+          <h2 id="titulo-modulo-completo" tabindex="-1"></h2>
+          <p id="resumen-modulo"></p>
+          <ul class="lista-logros" id="lista-logros-nuevos" hidden></ul>
+          <button type="button" class="btn btn--principal" id="btn-continuar-viaje">Continuar</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="pantalla-final" class="pantalla" hidden aria-labelledby="titulo-final">
+      <div class="envoltorio envoltorio--estrecho">
+        <article class="tarjeta-logro tarjeta-logro--final certificado" id="certificado">
+          <img src="img/insignia.svg" alt="Insignia de Maestro del cacao" width="120" height="120">
+          <p class="chip chip--oro">Insignia obtenida</p>
+          <h2 id="titulo-final" tabindex="-1">Maestro del cacao</h2>
+          <p id="texto-final"></p>
+
+          <div class="certificado__cuerpo">
+            <div class="campo-nombre no-print">
+              <label for="nombre-certificado">Nombre en el certificado</label>
+              <input id="nombre-certificado" type="text" maxlength="60" autocomplete="name" placeholder="Escribe tu nombre">
+              <p class="aviso" id="aviso-nombre" hidden>Escribe tu nombre para imprimir el certificado.</p>
+            </div>
+            <p class="certificado__dato solo-print" id="nombre-impreso"></p>
+            <p class="certificado__dato" id="certificado-fecha"></p>
+            <p class="certificado__dato" id="certificado-nivel"></p>
+            <p class="certificado__dato" id="certificado-puntos"></p>
+            <h3 class="certificado__subtitulo">Sellos del viaje</h3>
+            <ul class="sellos-fila" id="certificado-sellos"></ul>
+            <h3 class="certificado__subtitulo">Procesos completados</h3>
+            <ul class="certificado__lista" id="certificado-modulos"></ul>
+            <h3 class="certificado__subtitulo">Logros</h3>
+            <ul class="certificado__lista" id="certificado-logros"></ul>
+            <p class="certificado__nota no-print">El certificado se genera en tu navegador. No se envía a ningún servidor.</p>
+          </div>
+
+          <div class="acciones-final no-print">
+            <button type="button" class="btn btn--principal" id="btn-imprimir">Imprimir certificado</button>
+            <button type="button" class="btn btn--secundario" id="btn-ver-modulos-final">Ver mapa</button>
+            <button type="button" class="btn btn--secundario" id="btn-abrir-reinicio-final">Reiniciar viaje</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-recompensa" id="toast-recompensa" hidden role="status" aria-live="polite">
+    <p id="toast-recompensa-texto"></p>
+  </div>
+
+  <div class="modal" id="modal-onboarding" hidden>
+    <div class="modal__fondo" data-cerrar-onboarding></div>
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="titulo-onboarding">
+      <h2 id="titulo-onboarding">Cómo funciona el viaje</h2>
+      <ol class="lista-pasos">
+        <li>Hay seis estaciones en ruta. En cada una estudias (dato clave, hoja de proceso y fichas) y después respondes.</li>
+        <li>Voltea las fichas: es práctica, no examen. Completarlas da XP. El quiz suma puntos: +15 a la primera, +10 si reintentas.</li>
+        <li>Los aciertos seguidos arman una racha (bonus pequeño). Cada estación da un sello. Subes de nivel con XP.</li>
+      </ol>
+      <p class="modal__nota">Todo se guarda en este navegador. Si sales a mitad del quiz, al volver retomas la misma pregunta.</p>
+      <div class="modal__acciones">
+        <button type="button" class="btn btn--principal" id="btn-cerrar-onboarding">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-glosario" hidden>
+    <div class="modal__fondo" data-cerrar-glosario></div>
+    <div class="modal__caja modal__caja--amplia" role="dialog" aria-modal="true" aria-labelledby="titulo-glosario">
+      <h2 id="titulo-glosario">Glosario del cacao</h2>
+      <div id="glosario-lista"></div>
+      <div id="glosario-detalle" hidden>
+        <button type="button" class="btn btn--texto" id="btn-volver-glosario">← Todos los términos</button>
+        <h3 id="glosario-termino"></h3>
+        <p id="glosario-definicion"></p>
+      </div>
+      <div class="modal__acciones">
+        <button type="button" class="btn btn--secundario" id="btn-cerrar-glosario">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-reinicio" hidden>
+    <div class="modal__fondo" data-cerrar-modal></div>
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="titulo-reinicio">
+      <h2 id="titulo-reinicio">¿Reiniciar el progreso?</h2>
+      <p>Se borrarán los puntos, el XP, los sellos, los módulos, la ronda a medias y los logros. El nombre del certificado se conserva. Esta acción no se puede deshacer.</p>
+      <div class="modal__acciones">
+        <button type="button" class="btn btn--secundario" data-cerrar-modal>Cancelar</button>
+        <button type="button" class="btn btn--peligro" id="btn-confirmar-reinicio">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="preguntas.js"></script>
+  <script src="estudio.js"></script>
+  <script src="progreso.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
